@@ -2,7 +2,7 @@ name: Build
 on:
   push:
     branches: [main]
-    paths-ignore: ["data/**", "web/public/**", "**.md"]
+    paths-ignore: ["vercel.json", "data/**", "web/public/**", "**.md"]
   schedule:
     - cron: "17 11 2 * *"   # the 2nd of each month, once last month is complete
   workflow_dispatch:

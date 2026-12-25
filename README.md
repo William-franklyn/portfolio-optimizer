@@ -43,7 +43,7 @@ python build.py             # download prices and build the results
 cd web && npm install && npm run dev
 ```
 
-GitHub Actions does the same on every code change and on the 2nd of each month. To publish the site on Vercel, import this repo and set **Root Directory** to `web`.
+GitHub Actions does the same on every code change and on the 2nd of each month. To publish the site on Vercel, import this repo and deploy. `vercel.json` holds the settings.
 
 ## Tests
 
