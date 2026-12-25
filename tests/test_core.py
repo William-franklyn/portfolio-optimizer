@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from optimizer import core, data
-from optimizer.config import CASH, CRISES, FUNDS, RULES
+from optimizer.config import CASH, CRISES, FUNDS, NO_HOUSE_RULES, RULES
 
 
 @pytest.fixture(scope="module")
@@ -73,6 +73,24 @@ def test_rules_never_help(stats):
     for w in core.frontier(mu, cov, list(RULES.values()))[1:-1]:
         best = core.smoothest(mu, cov, free, core.growth(w, mu))
         assert core.bumpiness(best, cov) <= core.bumpiness(w, cov) + 1e-6
+
+
+def test_dropping_the_house_rule_never_hurts_at_the_same_risk(stats):
+    _, mu, cov = stats
+    for w in core.frontier(mu, cov, list(RULES.values()))[::4]:
+        risk = core.bumpiness(w, cov)
+        split = core.best_at_risk(risk, mu, cov, list(NO_HOUSE_RULES.values()))
+        assert split.sum() == pytest.approx(1, abs=1e-6)
+        assert core.bumpiness(split, cov) <= risk + 1e-9
+        assert core.growth(split, mu) >= core.growth(w, mu) - 1e-5
+
+
+def test_best_at_risk_lands_back_on_the_curve(stats):
+    _, mu, cov = stats
+    bounds = list(RULES.values())
+    w = core.frontier(mu, cov, bounds)[12]
+    again = core.best_at_risk(core.bumpiness(w, cov), mu, cov, bounds)
+    assert core.growth(again, mu) == pytest.approx(core.growth(w, mu), abs=1e-5)
 
 
 def test_shrinking_keeps_the_average_but_narrows_the_gap(stats):

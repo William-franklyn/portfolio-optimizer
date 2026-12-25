@@ -79,12 +79,37 @@ def frontier(mu, cov, bounds, points: int = POINTS) -> list[np.ndarray]:
     return [safe, *(smoothest(mu, cov, bounds, t) for t in targets[1:-1]), fast]
 
 
+def best_at_risk(risk: float, mu, cov, bounds) -> np.ndarray:
+    """The split with the most growth that is no bumpier than `risk`.
+
+    Lets us compare two sets of rules fairly, at the same risk. More growth always
+    means more bumps, so keep halving the range until the bumps match.
+    """
+    fast = fastest(mu, bounds)
+    if bumpiness(fast, cov) <= risk:
+        return fast
+    best = smoothest(mu, cov, bounds)
+    low, high = growth(best, mu), growth(fast, mu)
+    for _ in range(25):
+        middle = (low + high) / 2
+        split = smoothest(mu, cov, bounds, middle)
+        if bumpiness(split, cov) <= risk:
+            low, best = middle, split
+        else:
+            high = middle
+    return best
+
+
 # ---------- Step 5: replay bad times ----------
+
+def fund_changes(prices: pd.DataFrame, start: str, end: str) -> np.ndarray:
+    """How much each fund rose or fell over a crisis."""
+    return (prices.loc[end].iloc[-1] / prices.loc[start].iloc[-1] - 1).to_numpy()
+
 
 def crisis_change(weights, prices: pd.DataFrame, start: str, end: str) -> float:
     """What this split would have gained or lost if bought just before a crisis."""
-    before, after = prices.loc[start].iloc[-1], prices.loc[end].iloc[-1]
-    return float(np.dot(weights, after / before - 1))
+    return float(np.dot(weights, fund_changes(prices, start, end)))
 
 
 def worst_year(weights, returns: pd.DataFrame) -> float:

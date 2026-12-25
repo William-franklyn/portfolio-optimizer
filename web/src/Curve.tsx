@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { pct, type Results, type Spot } from "./types";
+import { money, pct, type Results, type Spot } from "./types";
 
 const W = 640, H = 340, L = 48, R = 16, T = 14, B = 44;
 
@@ -16,6 +16,7 @@ export default function Curve({ data, level, pick }: { data: Results; level: num
   const steps = (from: number, to: number, by: number) =>
     Array.from({ length: Math.round((to - from) / by) + 1 }, (_, i) => from + i * by);
   const here = data.curve[hover ?? level];
+  const cost = here.rulesCost * data.portfolio;
 
   return (
     <figure>
@@ -48,7 +49,8 @@ export default function Curve({ data, level, pick }: { data: Results; level: num
         ))}
       </svg>
       <figcaption>
-        Risk level {(hover ?? level) + 1}: expected growth {pct(here.growth)}, bumpiness {pct(here.bumpiness)}
+        Risk level {(hover ?? level) + 1}: expected growth {pct(here.growth)}, bumpiness {pct(here.bumpiness)}.{" "}
+        <b>{cost < 50_000 ? "Here the rules cost almost nothing." : `At this risk, the rules cost about ${money(cost)} of growth a year.`}</b>
       </figcaption>
     </figure>
   );

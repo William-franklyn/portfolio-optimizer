@@ -20,6 +20,9 @@ RULES = {ticker: (0.0, MAX_SHARE) for ticker in FUNDS}
 RULES["VNQ"] = (0.0, 0.10)                          # they already own property
 RULES[CASH] = (HOUSE_CASH / PORTFOLIO, MAX_SHARE)   # the house money stays in cash
 
+# The same rules if the family weren't buying a house (the switch on the website).
+NO_HOUSE_RULES = {**RULES, CASH: (0.0, MAX_SHARE)}
+
 # The past exaggerates: a fund that did great may just have been lucky. So each
 # growth estimate (except cash) is pulled this far toward the funds' average.
 # 0 = trust the past fully, 1 = assume every fund grows the same.

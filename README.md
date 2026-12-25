@@ -28,6 +28,7 @@ The funds are SPY (US stocks), EFA (foreign stocks), AGG (US bonds), GLD (gold),
 - **Past growth is pulled halfway toward the average** of the risky funds (called shrinkage). Past winners were often lucky, and an optimizer that trusts the past fully piles into them. Cash is left alone, because its growth is an interest rate.
 - **All funds are judged on the same months,** so none looks good just for missing a crash.
 - **The chart also shows the curve with no rules,** so you can see what the rules cost.
+- **The house switch compares at the same risk.** Turning it off shows the best split that is just as bumpy, so the only difference is the house.
 - **Bad data stops the build.** Missing months or prices raise an error instead of publishing wrong numbers.
 
 ## Limits

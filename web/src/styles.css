@@ -26,6 +26,22 @@ section { background: var(--card); border: 1px solid var(--grid); border-radius:
 .dim, small, .note, footer { color: var(--dim); }
 .note, footer { font-size: 0.88rem; }
 .note { margin-bottom: 0; }
+.switch { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 8px; cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 44px; height: 26px; margin: 0; border-radius: 13px; background: #767676; position: relative; cursor: pointer; transition: background 0.2s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 0.2s; }
+.switch input:checked { background: var(--blue); }
+.switch input:checked::after { transform: translateX(18px); }
+.num small { display: block; line-height: 1.2; }
+.change { font-weight: 600; }
+.crises article + article { border-top: 1px solid var(--grid); margin-top: 14px; padding-top: 14px; }
+h3 { display: flex; justify-content: space-between; gap: 12px; font-size: 1rem; margin: 0 0 4px; }
+h3 .num { white-space: nowrap; }
+h3 small { display: inline; font-weight: 400; }
+.crises p { margin-bottom: 8px; }
+.crises dl { margin: 0; font-size: 0.92rem; }
+.crises dl div { display: grid; grid-template-columns: 58px 1fr; }
+.crises dt { color: var(--dim); }
+.crises dd { margin: 0; font-variant-numeric: tabular-nums; }
 table { width: 100%; border-collapse: collapse; }
 th { font-size: 0.85rem; font-weight: 500; color: var(--dim); text-align: left; }
 th, td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--grid); }
@@ -57,4 +73,4 @@ a { color: inherit; }
   .stats { gap: 10px; }
   svg text { font-size: 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .track i, .switch input, .switch input::after { transition: none; } }

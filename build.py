@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from optimizer import core, data, excel
-from optimizer.config import CASH, CRISES, FUNDS, HOUSE_CASH, PORTFOLIO, RULES, SHRINK
+from optimizer.config import CASH, CRISES, FUNDS, HOUSE_CASH, NO_HOUSE_RULES, PORTFOLIO, RULES, SHRINK
 
 OUT = Path(__file__).parent / "web" / "public"
 
@@ -34,8 +34,19 @@ def main() -> None:
             "crises": [round(core.crisis_change(w, prices, a, b), 5) for a, b in CRISES.values()],
         }
 
-    curve = [describe(w) for w in core.frontier(mu, cov, rules)]
-    free = core.frontier(mu, cov, [(0.0, 1.0)] * len(FUNDS))
+    anything = [(0.0, 1.0)] * len(FUNDS)
+    curve = []
+    for w in core.frontier(mu, cov, rules):
+        risk = core.bumpiness(w, cov)
+        free_growth = core.growth(core.best_at_risk(risk, mu, cov, anything), mu)
+        curve.append({
+            **describe(w),
+            # Growth given up to follow the rules, compared at the same risk.
+            "rulesCost": round(max(free_growth - core.growth(w, mu), 0.0), 5),
+            # The best split at the same risk if they weren't buying the house.
+            "noHouse": describe(core.best_at_risk(risk, mu, cov, list(NO_HOUSE_RULES.values()))),
+        })
+    free = core.frontier(mu, cov, anything)
     middle = len(curve) // 2
 
     results = {
@@ -43,6 +54,7 @@ def main() -> None:
         "portfolio": PORTFOLIO, "houseCash": HOUSE_CASH, "shrink": SHRINK, "start": middle,
         "cash": list(FUNDS).index(CASH),
         "crises": list(CRISES),
+        "crisisFunds": [[round(float(x), 5) for x in core.fund_changes(prices, a, b)] for a, b in CRISES.values()],
         "funds": [
             {"ticker": t, "name": name, "low": RULES[t][0], "high": RULES[t][1],
              "past": round(float(returns[t].mean() * 12), 5), "growth": round(float(mu[t]), 5),
