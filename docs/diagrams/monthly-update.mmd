@@ -1,0 +1,5 @@
+flowchart LR
+    T["2nd of each month,<br/>or a code change"] --> A["GitHub Actions<br/>runs the tests"]
+    A --> B["Downloads prices,<br/>rebuilds the results"]
+    B --> C["Saves them to<br/>this repo"]
+    C --> D["Vercel updates<br/>the website"]

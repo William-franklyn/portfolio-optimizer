@@ -17,15 +17,10 @@ Pick how much risk the family takes, and this shows the split with the most grow
 
 **1. The house costs nothing until risk level 16.** The family must keep $12M in cash to buy a house. At levels 1 to 15, the best split holds more cash than that anyway. Above that, the cash would rather be invested, and keeping it costs up to about $0.4M of growth a year.
 
-```mermaid
-%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#3987e5, #eb6834"}}}}%%
-xychart-beta
-    title "Cash the best split wants (bars) and the $12M house (line)"
-    x-axis "Risk level" [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
-    y-axis "Cash, $ millions" 0 --> 35
-    bar [30, 28.8, 27.6, 26.4, 25.1, 23.9, 22.7, 21.4, 20.2, 18.9, 17.6, 16.3, 15, 13.7, 12.4, 10.5, 7.2, 3.7, 0, 0, 0]
-    line [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/house-cash-dark.png">
+  <img src="docs/diagrams/house-cash-light.png" width="640" alt="Bars show how much cash the best split wants at each risk level, falling from $30M at level 1 to zero at level 19. A line marks the $12M house. The bars drop below it at level 16.">
+</picture>
 
 **2. Bonds don't always protect you.** They softened 2008 and 2020, but fell along with stocks in 2022. This is the split at level 11:
 
@@ -44,17 +39,10 @@ xychart-beta
 
 ## How it works
 
-```mermaid
-flowchart TD
-    A["<b>1. Get prices</b><br/>Month-end prices for six funds"] --> B{"Any missing<br/>or bad data?"}
-    B -- Yes --> X["Stop. Publish nothing."]
-    B -- No --> C["<b>2. Measure</b><br/>Growth, bumpiness, and<br/>which funds move together"]
-    R["<b>The family's rules</b><br/>At least $12M in cash<br/>At most 30% in one fund<br/>At most 10% in real estate"] --> D
-    C --> D["<b>3. Find the best splits</b><br/>The smoothest split at<br/>21 levels of growth"]
-    D --> E["<b>4. Replay bad times</b><br/>2008, 2020 and 2022"]
-    E --> F["Website"]
-    E --> G["Excel workbook"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/how-it-works-dark.png">
+  <img src="docs/diagrams/how-it-works-light.png" width="560" alt="Get prices, stop if any are missing or bad, measure the funds, find the best splits under the family's rules, replay bad times, then show the website and Excel workbook.">
+</picture>
 
 The six funds:
 
@@ -69,13 +57,10 @@ The six funds:
 
 ### How it stays up to date
 
-```mermaid
-flowchart LR
-    T["2nd of each month,<br/>or a code change"] --> A["GitHub Actions<br/>runs the tests"]
-    A --> B["Downloads prices,<br/>rebuilds the results"]
-    B --> C["Saves them to<br/>this repo"]
-    C --> D["Vercel updates<br/>the website"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/monthly-update-dark.png">
+  <img src="docs/diagrams/monthly-update-light.png" width="760" alt="On the 2nd of each month or after a code change, GitHub Actions runs the tests, downloads prices, rebuilds the results and saves them to this repo. Then Vercel updates the website.">
+</picture>
 
 There is no server or database. The math runs ahead of time, and the website just reads one file, `results.json`.
 
@@ -97,16 +82,10 @@ There is no server or database. The math runs ahead of time, and the website jus
 
 **What a rule costs.** To be fair, two sets of rules must be compared at the same risk. So the code keeps halving the range of possible growth until the bumpiness matches, like guessing a number by going higher or lower:
 
-```mermaid
-flowchart LR
-    A["Try the growth<br/>in the middle"] --> B{"Bumpier than<br/>the target?"}
-    B -- "Yes, aim lower" --> C["Keep the<br/>lower half"]
-    B -- "No, aim higher" --> D["Keep the<br/>upper half"]
-    C --> E{"Done<br/>25 times?"}
-    D --> E
-    E -- No --> A
-    E -- Yes --> F["The most growth<br/>at that risk"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/rules-cost-dark.png">
+  <img src="docs/diagrams/rules-cost-light.png" width="760" alt="Try the growth in the middle. If it is bumpier than the target keep the lower half, otherwise keep the upper half. After 25 tries, the result is the most growth at that risk.">
+</picture>
 
 ## Choices worth explaining
 

@@ -1,0 +1,8 @@
+flowchart LR
+    A["Try the growth<br/>in the middle"] --> B{"Bumpier than<br/>the target?"}
+    B -- "Yes, aim lower" --> C["Keep the<br/>lower half"]
+    B -- "No, aim higher" --> D["Keep the<br/>upper half"]
+    C --> E{"Done<br/>25 times?"}
+    D --> E
+    E -- No --> A
+    E -- Yes --> F["The most growth<br/>at that risk"]

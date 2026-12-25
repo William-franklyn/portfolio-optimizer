@@ -1,0 +1,9 @@
+flowchart TD
+    A["<b>1. Get prices</b><br/>Month-end prices for six funds"] --> B{"Any missing<br/>or bad data?"}
+    B -- Yes --> X["Stop. Publish nothing."]
+    B -- No --> C["<b>2. Measure</b><br/>Growth, bumpiness, and<br/>which funds move together"]
+    R["<b>The family's rules</b><br/>At least $12M in cash<br/>At most 30% in one fund<br/>At most 10% in real estate"] --> D
+    C --> D["<b>3. Find the best splits</b><br/>The smoothest split at<br/>21 levels of growth"]
+    D --> E["<b>4. Replay bad times</b><br/>2008, 2020 and 2022"]
+    E --> F["Website"]
+    E --> G["Excel workbook"]
